@@ -13,6 +13,36 @@ const routes: RouteRecordRaw[] = [
     name: 'Home',
     component: HomePage,
   },
+  {
+    path: '/demo',
+    name: 'Demo',
+    component: () => import('../views/DemoPage.vue'),
+  },
+  {
+    path: '/demo/buttons',
+    name: 'DemoButtons',
+    component: () => import('../views/demo/ButtonsPage.vue'),
+  },
+  {
+    path: '/demo/forms',
+    name: 'DemoForms',
+    component: () => import('../views/demo/FormsPage.vue'),
+  },
+  {
+    path: '/demo/lists',
+    name: 'DemoLists',
+    component: () => import('../views/demo/ListsPage.vue'),
+  },
+  {
+    path: '/demo/overlays',
+    name: 'DemoOverlays',
+    component: () => import('../views/demo/OverlaysPage.vue'),
+  },
+  {
+    path: '/demo/navigation',
+    name: 'DemoNavigation',
+    component: () => import('../views/demo/NavigationPage.vue'),
+  },
 ];
 
 const router = createRouter({
