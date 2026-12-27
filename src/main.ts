@@ -2,6 +2,7 @@ import { IonicVue } from '@ionic/vue';
 import { createApp } from 'vue';
 
 import App from './App.vue';
+import { getSavedMode, initTheme } from './preferences';
 import router from './router';
 
 /* Core CSS required for Ionic components to work properly */
@@ -28,13 +29,15 @@ import '@ionic/vue/css/display.css';
  */
 
 /* @import '@ionic/vue/css/palettes/dark.always.css'; */
-/* @import '@ionic/vue/css/palettes/dark.class.css'; */
-import '@ionic/vue/css/palettes/dark.system.css';
+/* @import '@ionic/vue/css/palettes/dark.system.css'; */
+import '@ionic/vue/css/palettes/dark.class.css';
 
 /* Theme variables */
 import './theme/variables.css';
 
-const app = createApp(App).use(IonicVue).use(router);
+initTheme();
+
+const app = createApp(App).use(IonicVue, { mode: getSavedMode() }).use(router);
 
 router.isReady().then(() => {
   app.mount('#app');

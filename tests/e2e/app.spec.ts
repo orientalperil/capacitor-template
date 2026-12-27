@@ -66,3 +66,41 @@ test('overlays open', async ({ page }) => {
   await item('Sheet modal').click();
   await expect(page.getByText('Drag the handle up')).toBeVisible();
 });
+
+test('dark mode toggle applies and persists', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/demo');
+  const html = page.locator('html');
+  await expect(html).not.toHaveClass(/ion-palette-dark/);
+
+  await page.locator('ion-toggle', { hasText: 'Dark mode' }).click();
+  await expect(html).toHaveClass(/ion-palette-dark/);
+  await page.reload();
+  await expect(html).toHaveClass(/ion-palette-dark/);
+
+  await page.locator('ion-toggle', { hasText: 'Dark mode' }).click();
+  await expect(html).not.toHaveClass(/ion-palette-dark/);
+});
+
+test('theme follows the system until one is chosen', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/demo');
+  const html = page.locator('html');
+  await expect(html).toHaveClass(/ion-palette-dark/);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).not.toHaveClass(/ion-palette-dark/);
+});
+
+test('style toggle switches between iOS and Material Design', async ({ page }) => {
+  await page.goto('/demo');
+  const html = page.locator('html');
+  const toggle = page.locator('ion-toggle', { hasText: 'iOS style' });
+  await expect(html).toHaveAttribute('mode', 'md');
+
+  await toggle.click();
+  await expect(html).toHaveAttribute('mode', 'ios');
+  await expect(page).toHaveURL(/\/demo$/);
+
+  await toggle.click();
+  await expect(html).toHaveAttribute('mode', 'md');
+});

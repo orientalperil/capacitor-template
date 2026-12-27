@@ -10,6 +10,18 @@
     </ion-header>
     <ion-content>
       <ion-list>
+        <ion-item>
+          <ion-icon slot="start" :icon="moonOutline" color="primary" aria-hidden="true" />
+          <ion-toggle :checked="isDark" @ion-change="setDark($event.detail.checked)">Dark mode</ion-toggle>
+        </ion-item>
+        <ion-item>
+          <ion-icon slot="start" :icon="colorPaletteOutline" color="primary" aria-hidden="true" />
+          <ion-toggle :checked="isIos" @ion-change="setMode($event.detail.checked ? 'ios' : 'md')">
+            iOS style (off: Material Design)
+          </ion-toggle>
+        </ion-item>
+      </ion-list>
+      <ion-list>
         <ion-item v-for="link in links" :key="link.path" :router-link="link.path" :detail="true">
           <ion-icon slot="start" :icon="link.icon" color="primary" aria-hidden="true" />
           <ion-label>
@@ -34,9 +46,23 @@ import {
   IonList,
   IonPage,
   IonTitle,
+  IonToggle,
   IonToolbar,
+  getMode,
 } from '@ionic/vue';
-import { compassOutline, createOutline, layersOutline, listOutline, radioButtonOnOutline } from 'ionicons/icons';
+import {
+  colorPaletteOutline,
+  compassOutline,
+  createOutline,
+  layersOutline,
+  listOutline,
+  moonOutline,
+  radioButtonOnOutline,
+} from 'ionicons/icons';
+
+import { isDark, setDark, setMode } from '@/preferences';
+
+const isIos = getMode() === 'ios';
 
 const links = [
   {
