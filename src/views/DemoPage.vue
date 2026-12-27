@@ -11,6 +11,12 @@
     <ion-content>
       <ion-list>
         <ion-item>
+          <ion-icon slot="start" :icon="phonePortraitOutline" color="primary" aria-hidden="true" />
+          <ion-toggle :checked="usesSystemTheme" @ion-change="setUsesSystemTheme($event.detail.checked)">
+            Use system theme
+          </ion-toggle>
+        </ion-item>
+        <ion-item>
           <ion-icon slot="start" :icon="moonOutline" color="primary" aria-hidden="true" />
           <ion-toggle :checked="isDark" @ion-change="setDark($event.detail.checked)">Dark mode</ion-toggle>
         </ion-item>
@@ -57,10 +63,11 @@ import {
   layersOutline,
   listOutline,
   moonOutline,
+  phonePortraitOutline,
   radioButtonOnOutline,
 } from 'ionicons/icons';
 
-import { isDark, setDark, setMode } from '@/preferences';
+import { isDark, setDark, setMode, setUsesSystemTheme, usesSystemTheme } from '@/preferences';
 
 const isIos = getMode() === 'ios';
 

@@ -37,7 +37,11 @@ import './theme/variables.css';
 
 initTheme();
 
-const app = createApp(App).use(IonicVue, { mode: getSavedMode() }).use(router);
+// Leave mode out when none is saved: an undefined value would override Ionic's ?ionic:mode= parameter.
+const savedMode = getSavedMode();
+const app = createApp(App)
+  .use(IonicVue, savedMode ? { mode: savedMode } : {})
+  .use(router);
 
 router.isReady().then(() => {
   app.mount('#app');

@@ -10,6 +10,7 @@ const MODE_KEY = 'mode';
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
 export const isDark = ref(false);
+export const usesSystemTheme = ref(true);
 
 const applyTheme = (dark: boolean) => {
   isDark.value = dark;
@@ -26,15 +27,28 @@ const applyTheme = (dark: boolean) => {
 /** Applies the saved theme, or follows the system theme until the user picks one. */
 export const initTheme = (): void => {
   const saved = localStorage.getItem(THEME_KEY);
+  usesSystemTheme.value = !saved;
   applyTheme(saved ? saved === 'dark' : systemDark.matches);
   systemDark.addEventListener('change', (event) => {
-    if (!localStorage.getItem(THEME_KEY)) applyTheme(event.matches);
+    if (usesSystemTheme.value) applyTheme(event.matches);
   });
 };
 
 export const setDark = (dark: boolean): void => {
   localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+  usesSystemTheme.value = false;
   applyTheme(dark);
+};
+
+/** Turning this off keeps the current theme as the saved choice. */
+export const setUsesSystemTheme = (useSystem: boolean): void => {
+  if (!useSystem) {
+    setDark(isDark.value);
+    return;
+  }
+  localStorage.removeItem(THEME_KEY);
+  usesSystemTheme.value = true;
+  applyTheme(systemDark.matches);
 };
 
 /** The saved style, or undefined to let Ionic choose one for the platform. */

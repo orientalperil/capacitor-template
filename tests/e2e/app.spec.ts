@@ -104,3 +104,35 @@ test('style toggle switches between iOS and Material Design', async ({ page }) =
   await toggle.click();
   await expect(html).toHaveAttribute('mode', 'md');
 });
+
+test('system theme can be turned back on after choosing a theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/demo');
+  const html = page.locator('html');
+  const system = page.locator('ion-toggle', { hasText: 'Use system theme' });
+  const dark = page.locator('ion-toggle', { hasText: 'Dark mode' });
+  await expect(system).toHaveClass(/toggle-checked/);
+
+  // Choosing a theme stops following the system.
+  await dark.click();
+  await expect(system).not.toHaveClass(/toggle-checked/);
+
+  await system.click();
+  await expect(html).not.toHaveClass(/ion-palette-dark/);
+  await expect(dark).not.toHaveClass(/toggle-checked/);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveClass(/ion-palette-dark/);
+  await expect(dark).toHaveClass(/toggle-checked/);
+
+  // Turning it off keeps the current theme, also after a reload.
+  await system.click();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.reload();
+  await expect(system).not.toHaveClass(/toggle-checked/);
+  await expect(html).toHaveClass(/ion-palette-dark/);
+});
+
+test('style can be set from the URL when none is saved', async ({ page }) => {
+  await page.goto('/demo?ionic:mode=ios');
+  await expect(page.locator('html')).toHaveAttribute('mode', 'ios');
+});
